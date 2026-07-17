@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma & Bean — Кофейня</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Header */
+        header {
+            background: #FDF8F3;
+            padding: 20px 50px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #6F4E37;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #6F4E37;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(111, 78, 55, 0.7), rgba(111, 78, 55, 0.7)),
+                        url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1920') center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-weight: 300;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #D4A574;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn:hover {
+            background: #6F4E37;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            color: #6F4E37;
+            margin-bottom: 50px;
+        }
+
+        /* About */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800') center/cover;
+            border-radius: 10px;
+        }
+
+        /* Menu */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: #FDF8F3;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(111, 78, 55, 0.2);
+        }
+
+        .menu-item h3 {
+            font-size: 24px;
+            color: #6F4E37;
+            margin-bottom: 10px;
+        }
+
+        .menu-item .price {
+            font-size: 28px;
+            font-weight: 600;
+            color: #2C5F2D;
+            margin-top: 15px;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        /* Contact */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            background: #FDF8F3;
+            padding: 40px;
+            border-radius: 10px;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #D4A574;
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 15px;
+            background: #6F4E37;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: #2C5F2D;
+        }
+
+        /* Footer */
+        footer {
+            background: #6F4E37;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Aroma & Bean</div>
+            <ul class="nav-links">
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#menu">Меню</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Aroma & Bean</h1>
+            <p>Место, где рождается вдохновение</p>
+            <a href="#menu" class="btn">Посмотреть меню</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">О нас</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Мы обжариваем зерна сами, варим кофе на альтернативном молоке и печем круассаны каждое утро.</p>
+                <p>Приходите за атмосферой и оставайтесь за вкусом. Наша кофейня — это пространство для работы, встреч и отдыха.</p>
+                <p>Мы верим, что хороший кофе способен сделать день лучше.</p>
+            </div>
+            <div class="about-image"></div>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2 class="section-title">Наше меню</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <h3>Эспрессо</h3>
+                <p>Классический крепкий кофе</p>
+                <div class="price">150 ₽</div>
+            </div>
+            <div class="menu-item">
+                <h3>Капучино</h3>
+                <p>С нежной молочной пенкой</p>
+                <div class="price">280 ₽</div>
+            </div>
+            <div class="menu-item">
+                <h3>Латте на овсяном</h3>
+                <p>Мягкий вкус с растительным молоком</p>
+                <div class="price">320 ₽</div>
+            </div>
+            <div class="menu-item">
+                <h3>Раф «Лаванда»</h3>
+                <p>Авторский напиток с лавандовым сиропом</p>
+                <div class="price">350 ₽</div>
+            </div>
+            <div class="menu-item">
+                <h3>Фильтр-кофе</h3>
+                <p>Альтернативный способ заваривания</p>
+                <div class="price">250 ₽</div>
+            </div>
+            <div class="menu-item">
+                <h3>Круассан</h3>
+                <p>Свежая выпечка каждое утро</p>
+                <div class="price">180 ₽</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title">Галерея</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1507133750040-4a8f57021571?w=600')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1511920170033-f8396924c348?w=600')"></div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Контакты</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Как нас найти</h3>
+                <p>📍 ул. Кофейная, 15, Москва</p>
+                <p>📞 +7 (999) 123-45-67</p>
+                <p>✉️ hello@aroma-bean.ru</p>
+                <p>🕐 Пн-Вс: 8:00 - 22:00</p>
+            </div>
+            <form class="contact-form">
+                <input type="text" placeholder="Ваше имя" required>
+                <input type="email" placeholder="Email" required>
+                <textarea placeholder="Сообщение" rows="5" required></textarea>
+                <button type="submit">Отправить</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Aroma & Bean. Все права защищены.</p>
+    </footer>
+
+    <script>
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Обработка формы
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо! Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
